@@ -1,0 +1,76 @@
+STREAM INSPECTOR DIAGNOSTIC REPORT
+Format: stream-inspector-report/1
+
+== Journey ==
+Status: Active
+Scenario: Reference app: Tears of Steel - mock profile Basic
+Screen: Details
+Content ID: present (not exported)
+
+== Summary ==
+Retained events: 10
+Dropped events (history limit): 0
+Total recorded (retained + dropped): 10
+Retained by severity: INFO 9, WARNING 0, ERROR 1
+
+== First observed failure ==
+#10 +1868ms · ENTITLEMENT · ERROR
+  Event: entitlement_denied
+  Message: Entitlement denied
+  Attributes: errorCode=ENTITLEMENT_NOT_SUBSCRIBED, entitlementStatus=DENIED
+  Operation: entitlement-5
+Earliest recorded error; not necessarily the root cause.
+
+== Timeline (sequence order) ==
+#1 +1ms · SCREEN · INFO
+  Event: screen_opened
+  Message: Screen opened
+  Attributes: screen=Details
+  Operation: screen-1
+#2 +1ms · CONTENT · INFO
+  Event: content_selected
+  Message: Content selected
+  Attributes: contentType=movie
+  Operation: content-2
+#3 +2ms · API · INFO
+  Event: api_request_started
+  Message: API request started
+  Attributes: httpMethod=GET
+  Operation: api-3
+#4 +13ms · IMAGE · INFO
+  Event: image_load_started
+  Message: Image load started
+  Attributes: imageType=poster
+  Operation: image-4
+#5 +14ms · IMAGE · INFO
+  Event: image_loaded
+  Message: Image loaded
+  Attributes: durationMs=1, imageType=poster
+  Operation: image-4
+#6 +103ms · API · INFO
+  Event: api_request_succeeded
+  Message: API request succeeded
+  Attributes: httpMethod=GET, httpStatus=200, durationMs=98
+  Operation: api-3
+#7 +103ms · CONTENT · INFO
+  Event: content_metadata_loaded
+  Message: Content metadata loaded
+  Attributes: contentType=movie, durationMs=103
+  Operation: content-2
+#8 +104ms · SCREEN · INFO
+  Event: screen_rendered
+  Message: Screen content rendered
+  Attributes: screen=Details, durationMs=103
+  Operation: screen-1
+#9 +1868ms · ENTITLEMENT · INFO
+  Event: entitlement_check_started
+  Message: Entitlement check started
+  Operation: entitlement-5
+#10 +1868ms · ENTITLEMENT · ERROR  <-- FIRST OBSERVED FAILURE
+  Event: entitlement_denied
+  Message: Entitlement denied
+  Attributes: errorCode=ENTITLEMENT_NOT_SUBSCRIBED, entitlementStatus=DENIED
+  Operation: entitlement-5
+
+== Privacy ==
+Privacy: only controlled catalogue names and messages, validated attributes and synthetic or aliased operation IDs are exported. Journey, event and content identifiers, free-text messages and absolute timestamps are not exported. Pattern-based checks cannot guarantee removal of all personal information; review before sharing.

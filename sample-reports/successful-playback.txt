@@ -1,0 +1,81 @@
+STREAM INSPECTOR DIAGNOSTIC REPORT
+Format: stream-inspector-report/1
+
+== Journey ==
+Status: Active
+Scenario: Reference app: Big Buck Bunny - mock profile Basic
+Screen: Details
+Content ID: present (not exported)
+
+== Summary ==
+Retained events: 12
+Dropped events (history limit): 0
+Total recorded (retained + dropped): 12
+Retained by severity: INFO 12, WARNING 0, ERROR 0
+
+== First observed failure ==
+None recorded.
+
+== Timeline (sequence order) ==
+#1 +5ms · SCREEN · INFO
+  Event: screen_opened
+  Message: Screen opened
+  Attributes: screen=Details
+  Operation: screen-1
+#2 +6ms · CONTENT · INFO
+  Event: content_selected
+  Message: Content selected
+  Attributes: contentType=movie
+  Operation: content-2
+#3 +7ms · API · INFO
+  Event: api_request_started
+  Message: API request started
+  Attributes: httpMethod=GET
+  Operation: api-3
+#4 +83ms · IMAGE · INFO
+  Event: image_load_started
+  Message: Image load started
+  Attributes: imageType=poster
+  Operation: image-4
+#5 +1494ms · API · INFO
+  Event: api_request_succeeded
+  Message: API request succeeded
+  Attributes: httpMethod=GET, httpStatus=200, durationMs=1467
+  Operation: api-3
+#6 +1495ms · CONTENT · INFO
+  Event: content_metadata_loaded
+  Message: Content metadata loaded
+  Attributes: contentType=movie, durationMs=1494
+  Operation: content-2
+#7 +1495ms · SCREEN · INFO
+  Event: screen_rendered
+  Message: Screen content rendered
+  Attributes: screen=Details, durationMs=1494
+  Operation: screen-1
+#8 +1614ms · IMAGE · INFO
+  Event: image_loaded
+  Message: Image loaded
+  Attributes: durationMs=1532, imageType=poster
+  Operation: image-4
+#9 +14130ms · ENTITLEMENT · INFO
+  Event: entitlement_check_started
+  Message: Entitlement check started
+  Operation: entitlement-5
+#10 +14131ms · ENTITLEMENT · INFO
+  Event: entitlement_granted
+  Message: Entitlement granted
+  Attributes: durationMs=6, entitlementStatus=GRANTED
+  Operation: entitlement-5
+#11 +14131ms · PLAYBACK · INFO
+  Event: player_initializing
+  Message: Player initialization started
+  Attributes: playerState=INITIALIZING
+  Operation: playback-6
+#12 +16290ms · PLAYBACK · INFO
+  Event: playback_started
+  Message: Playback started
+  Attributes: durationMs=2088, playerState=PLAYING
+  Operation: playback-6
+
+== Privacy ==
+Privacy: only controlled catalogue names and messages, validated attributes and synthetic or aliased operation IDs are exported. Journey, event and content identifiers, free-text messages and absolute timestamps are not exported. Pattern-based checks cannot guarantee removal of all personal information; review before sharing.

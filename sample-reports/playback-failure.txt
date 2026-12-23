@@ -1,0 +1,86 @@
+STREAM INSPECTOR DIAGNOSTIC REPORT
+Format: stream-inspector-report/1
+
+== Journey ==
+Status: Active
+Scenario: Reference app: Broken Stream test - mock profile Basic
+Screen: Details
+Content ID: present (not exported)
+
+== Summary ==
+Retained events: 12
+Dropped events (history limit): 0
+Total recorded (retained + dropped): 12
+Retained by severity: INFO 10, WARNING 1, ERROR 1
+
+== First observed failure ==
+#12 +1711ms · PLAYBACK · ERROR
+  Event: playback_failed
+  Message: Playback failed
+  Attributes: playerState=ERROR
+  Operation: playback-6
+Earliest recorded error; not necessarily the root cause.
+
+== Timeline (sequence order) ==
+#1 +1ms · SCREEN · INFO
+  Event: screen_opened
+  Message: Screen opened
+  Attributes: screen=Details
+  Operation: screen-1
+#2 +1ms · CONTENT · INFO
+  Event: content_selected
+  Message: Content selected
+  Attributes: contentType=movie
+  Operation: content-2
+#3 +1ms · API · INFO
+  Event: api_request_started
+  Message: API request started
+  Attributes: httpMethod=GET
+  Operation: api-3
+#4 +6ms · IMAGE · INFO
+  Event: image_load_started
+  Message: Image load started
+  Attributes: imageType=poster
+  Operation: image-4
+#5 +107ms · IMAGE · WARNING
+  Event: image_load_failed
+  Message: Image failed to load
+  Attributes: httpStatus=404, imageType=poster, errorCode=IMAGE_NOT_FOUND
+  Operation: image-4
+#6 +115ms · API · INFO
+  Event: api_request_succeeded
+  Message: API request succeeded
+  Attributes: httpMethod=GET, httpStatus=200, durationMs=112
+  Operation: api-3
+#7 +115ms · CONTENT · INFO
+  Event: content_metadata_loaded
+  Message: Content metadata loaded
+  Attributes: contentType=movie, durationMs=115
+  Operation: content-2
+#8 +116ms · SCREEN · INFO
+  Event: screen_rendered
+  Message: Screen content rendered
+  Attributes: screen=Details, durationMs=115
+  Operation: screen-1
+#9 +1657ms · ENTITLEMENT · INFO
+  Event: entitlement_check_started
+  Message: Entitlement check started
+  Operation: entitlement-5
+#10 +1658ms · ENTITLEMENT · INFO
+  Event: entitlement_granted
+  Message: Entitlement granted
+  Attributes: durationMs=1, entitlementStatus=GRANTED
+  Operation: entitlement-5
+#11 +1658ms · PLAYBACK · INFO
+  Event: player_initializing
+  Message: Player initialization started
+  Attributes: playerState=INITIALIZING
+  Operation: playback-6
+#12 +1711ms · PLAYBACK · ERROR  <-- FIRST OBSERVED FAILURE
+  Event: playback_failed
+  Message: Playback failed
+  Attributes: playerState=ERROR
+  Operation: playback-6
+
+== Privacy ==
+Privacy: only controlled catalogue names and messages, validated attributes and synthetic or aliased operation IDs are exported. Journey, event and content identifiers, free-text messages and absolute timestamps are not exported. Pattern-based checks cannot guarantee removal of all personal information; review before sharing.
