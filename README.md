@@ -6,7 +6,7 @@ Stream Inspector is an independent engineering initiative exploring a reusable, 
 
 Built with Kotlin and Jetpack Compose, it brings application-level and playback events into a single correlated timeline, helping developers and QA engineers understand what happened during a streaming journey.
 
-> **Showcase baseline:** Stage 2A — a technically validated Android proof of concept. AI-assisted diagnosis is a future objective, not a current capability.
+> **Latest accepted showcase baseline:** Stage 2A+ — Enhanced Diagnostics and Reporting (24 December 2026). Stage 2A was accepted on 21 December 2026 and remains documented below. AI-assisted diagnosis is a future objective, not a current application capability.
 
 ## Explore the showcase
 
@@ -32,6 +32,18 @@ I wanted to explore whether a reusable diagnostics toolkit could make that seque
 - Redacted, shareable plain-text diagnostic reports.
 - Debug-only integration with verified release isolation.
 
+## What's new in Stage 2A+
+
+Stage 2A+ builds on the independent streaming integration, preserving the original correlated event timeline and first observed failure detection while improving how evidence is presented and shared.
+
+- **Structured analysis:** Overview, Operations, Playback and Timeline views, with a session summary and six-layer health indicators.
+- **Operation evidence:** Request and check outcomes, durations and correlated identifiers.
+- **Playback measurements:** Startup, time to first frame, initial buffering, rebuffer counts, durations and ratios. Unavailable or incomplete measurements are explicitly distinguished from valid zero values.
+- **Evidence-based findings:** Deterministic rules surface recorded observations, confirmed playback failure or possible contributing factors. A confirmed failure establishes that playback failed, not its root cause.
+- **Report export:** Privacy-conscious plain-text reporting and self-contained HTML export alongside the in-app inspector.
+
+These capabilities are validated in controlled Android test scenarios. Entitlement remains mocked, and measured playback values are not performance benchmarks.
+
 ## Architecture
 
 The original Android POC uses three modules:
@@ -54,6 +66,8 @@ The reference application uses Media3 for streaming playback, OkHttp for network
 
 The reference application validates toolkit reuse with actual HLS and DASH playback, HTTPS metadata requests and image loading. Entitlement is represented by a local mock rule, not a real subscription service.
 
+The following examples are from the accepted Stage 2A milestone; event totals are session-specific.
+
 | Verified scenario | Diagnostic outcome |
 | --- | --- |
 | Successful playback | 12 events, no warnings or errors; playback start recorded. |
@@ -64,7 +78,7 @@ In the failure scenario, the inspector identifies `playback_failed` as the first
 
 ## Diagnostic evidence
 
-Original emulator captures of the controlled broken-stream scenario. The timeline preserves an image warning and a successful API event, then highlights the first recorded playback error.
+Historical Stage 2A emulator captures of the controlled broken-stream scenario. The timeline preserves an image warning and a successful API event, then highlights the first recorded playback error.
 
 | Correlated events | First observed failure |
 | --- | --- |
@@ -75,6 +89,20 @@ The images show two positions in one journey. The exported broken-stream report 
 [Successful playback report](sample-reports/successful-playback.txt) · [Mock entitlement denial report](sample-reports/entitlement-denied.txt) · [Playback failure report](sample-reports/playback-failure.txt)
 
 ## Validation
+
+### Latest accepted results — Stage 2A+
+
+| Validation | Result |
+| --- | --- |
+| Toolkit automated tests | 340/340 passed |
+| Reference application automated tests | 90/90 passed |
+| Combined automated regression | **430/430 passed** |
+| Manual acceptance checks | **10/10 passed** |
+| Debug-only integration and release isolation | Verified |
+
+Stage 2A+ was accepted on 24 December 2026. The automated totals are milestone-specific, not cumulative counts across releases. See [validation](docs/VALIDATION.md) for the historical baseline and qualifications.
+
+### Historical accepted results — Stage 2A
 
 The following results refer to the accepted Stage 2A baseline, rather than ongoing development:
 
@@ -93,13 +121,12 @@ The automated regression was completed with emulator clipboard sharing disabled 
 
 Diagnostic reports use controlled event names, validated attributes and synthetic or aliased identifiers. Sensitive fields are excluded or redacted according to the toolkit's rules. Pattern-based sanitization has limitations, so reports should always be reviewed before sharing.
 
-This is an Android proof of concept, not a production-ready SDK. Physical-device validation, runtime rebuffering verification and measured improvements in investigation time are not established at this baseline. No AI-driven diagnosis or real subscription integration has been implemented.
+This is an Android proof of concept, not a production-ready SDK. Physical-device validation, representative real-world playback performance, measured investigation-time savings and formal security assessment are not established by the showcase. Playback metrics from controlled tests are not production benchmarks. No AI-driven diagnosis or real subscription integration has been implemented.
 
 ## What's next
 
 The initiative is being developed in verified milestones. Planned directions include:
 
-- Enhanced diagnostic presentation, HTML reporting and detailed playback timing.
 - AI feasibility experiments using redacted diagnostic evidence.
 - Authorized integration into real streaming applications.
 - Evidence-based AI-assisted failure analysis and troubleshooting recommendations.

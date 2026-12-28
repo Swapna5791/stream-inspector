@@ -4,7 +4,7 @@
 
 Stream Inspector is an independent engineering initiative exploring reusable, debug-only streaming diagnostics, starting with Android. The long-term goal is to help developers and QA engineers understand streaming failures through correlated diagnostic evidence, actionable reporting and, eventually, AI-assisted troubleshooting.
 
-This public roadmap describes the accepted Stage 2A showcase baseline and the intended development sequence. Future objectives are subject to feasibility, validation and applicable permissions. They are not release commitments or descriptions of current capabilities.
+This public roadmap describes the accepted Stage 2A+ showcase baseline (24 December 2026), retains the prior accepted milestones and outlines the intended development sequence. Future objectives are subject to feasibility, validation and applicable permissions. They are not release commitments or descriptions of current capabilities.
 
 ## Milestone overview
 
@@ -12,8 +12,8 @@ This public roadmap describes the accepted Stage 2A showcase baseline and the in
 | --- | --- |
 | Stage 1 — Android Diagnostics POC | Completed and accepted |
 | Stage 2A — Independent Streaming Integration | Technically accepted |
-| Stage 2A+ — Enhanced Diagnostics and Reporting | Next enhancement milestone; not part of the accepted baseline |
-| AI Feasibility POC | Planned exploration |
+| Stage 2A+ — Enhanced Diagnostics and Reporting | Completed and accepted (24 December 2026) |
+| AI Feasibility POC | Separate feasibility exploration; not a delivered application capability |
 | Stage 2B — Real Streaming Application Integration | Planned, subject to authorized application access |
 | Stage 3 — Streaming Failure Intelligence | Planned, conditional on AI feasibility results |
 | POC 2 — Remote Browser-Based Diagnostics | Deferred until after Stage 3 |
@@ -39,20 +39,24 @@ This public roadmap describes the accepted Stage 2A showcase baseline and the in
 
 See [architecture](ARCHITECTURE.md), [diagnostic scenarios](DIAGNOSTIC_SCENARIOS.md) and [validation](VALIDATION.md) for the verified baseline and its limitations. The Stage 1 results are historical, not additional tests to add to Stage 2A.
 
-## Planned development direction
-
 ### 1. Stage 2A+ — Enhanced diagnostics and reporting
 
-Expand the usefulness and presentation of the diagnostic evidence.
+Accepted on 24 December 2026, building on Stage 2A without changing its historical validation record.
 
 - Session timestamps and operation duration reporting.
 - Playback startup and time-to-first-frame measurements with defined boundaries.
-- Initial buffering and rebuffering metrics, with runtime validation.
-- Clearer, structured presentation of correlated events.
+- Initial buffering and rebuffering metrics, including duration and ratio.
+- Structured Overview, Operations, Playback and Timeline views, layer health and rule-based findings.
 - Privacy-conscious, self-contained HTML report export alongside plain-text copying.
-- Regression, privacy, runtime overhead and release isolation verification.
+- Explicit measurement statuses for unavailable or incomplete values, distinct from genuine zero values.
+- Debug-only integration and verified release isolation.
+- Accepted combined regression: **430/430 automated tests and 10/10 manual checks**.
 
-Measurements will distinguish unavailable or incomplete values from genuine zero values. Further playback metrics are subject to feasibility. No speed or performance improvement will be claimed without evidence.
+The validation totals are specific to each accepted milestone and are not cumulative. Controlled playback evidence does not establish typical streaming performance or measured investigation-time savings. Deterministic findings do not confirm root cause.
+
+See [validation](VALIDATION.md) for the accepted Stage 2A+ results and the preserved historical Stage 2A baseline.
+
+## Planned development direction
 
 ### 2. AI feasibility POC
 

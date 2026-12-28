@@ -1,5 +1,34 @@
 # Stream Inspector — Validation
 
+## Latest accepted milestone — Stage 2A+ (24 December 2026)
+
+Stage 2A+ extends the accepted Stage 2A Android proof of concept. The original Stage 2A validation in the Scope and numbered sections below is retained unchanged as a historical record.
+
+| Validation | Stage 2A (21 December 2026) | Stage 2A+ (24 December 2026) |
+| --- | ---: | ---: |
+| Inspector toolkit automated tests | 169/169 | 340/340 |
+| Independent reference application automated tests | 27/27 | 90/90 |
+| Combined automated regression | 196/196 | **430/430** |
+| Manual acceptance checks | 8/8 | **10/10** |
+
+Each column records a separately accepted milestone; counts are not additive across milestones. Stage 2A+ retains the debug-only integration and verified release isolation. These results summarize previously recorded acceptance; no tests were rerun for this documentation update.
+
+### Enhanced diagnostic capabilities
+
+- Structured inspector with Overview, Operations, Playback and Timeline tabs, layer-health indicators and rule-based findings.
+- Session and operation timing; playback startup and time-to-first-frame measurements; initial buffering and rebuffering measurements, including duration and ratio.
+- Explicit measurement statuses for unavailable or incomplete values, rather than silently substituting zero.
+- Privacy-conscious, self-contained HTML report export alongside plain-text report copying.
+- Recorded findings distinguish observations, confirmed playback failure and possible contributing factors. Findings do not establish a confirmed root cause.
+
+### Evidence and interpretation limits
+
+- The accepted milestone was validated using controlled Android scenarios, including an independent streaming reference application and mocked entitlement. An actual controlled playback failure is distinct from synthetic playback-measurement examples.
+- A warning may precede the first recorded ERROR. First observed failure identifies the earliest recorded error, not necessarily the first unsuccessful operation or the root cause.
+- Controlled synthetic playback measurements are not representative of typical streaming performance. No measured debugging-time savings, comparative superiority, production readiness, physical-device coverage or formal security certification is claimed.
+- Diagnostic exports require asset-level privacy review and applicable third-party rights and usage checks before public sharing. No new recordings, reports, APKs or SDK source are included with this documentation update.
+- AI-assisted interpretation is not a delivered application feature at this showcase baseline.
+
 ## Scope
 
 This document records the accepted Stage 2A Android proof-of-concept baseline. It is a summary of the recorded engineering validation, not a new test execution, security certification or production-readiness assessment. Later development is outside this baseline.
